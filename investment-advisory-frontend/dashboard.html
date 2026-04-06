@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Investment Advisory</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <canvas id="nodeCanvas"></canvas>
+    <nav>
+        <div class="logo">StockS<span>AI</span></div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="portfolio.html">My Portfolio</a>
+            <a href="recommendation.html">Recommendations</a>
+            <a href="profile.html">Profile</a>
+            <button class="btn btn-red" onclick="logout()" style="padding: 8px 20px; font-size: 0.9rem;">Logout</button>
+        </div>
+    </nav>
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h1 class="gradient-text" style="font-size: 2.8rem; margin: 0;">Investment Dashboard</h1>
+            <button class="btn btn-primary" onclick="exportReport()" style="padding: 12px 24px; font-weight: bold; border-radius: 30px; box-shadow: 0 0 15px var(--primary-glow);">
+                ⭳ Download Report
+            </button>
+        </div>
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Total Portfolio Value</h3>
+                <h2 id="totalValue" class="gradient-text" style="font-size: 2.5rem;">$0.00</h2>
+            </div>
+            <div class="card">
+                <h3>Risk Level</h3>
+                <h2 id="riskLevel" style="font-size: 2.5rem; color: var(--primary-color);">Calculating...</h2>
+            </div>
+        </div>
+        <div class="dashboard-grid" style="margin-top: 40px;">
+            <div class="card">
+                <h3>Asset Distribution</h3>
+                <canvas id="portfolioChart"></canvas>
+            </div>
+            <div class="card" style="max-height: 400px; overflow-y: auto;">
+                <h3>Live Market Prices</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid var(--border-color);">
+                            <th style="padding: 10px 0;">Asset</th>
+                            <th style="padding: 10px 0;">Price</th>
+                            <th style="padding: 10px 0;">Change</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liveStocksBody">
+                        <tr><td colspan="3" style="text-align: center; color: gray;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid" style="margin-top: 24px;">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3><span style="color: var(--primary-color);">AI Pattern Recognition</span> & 7-Day Forecast</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">Based on advanced moving averages and historical volatility modeling.</p>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid var(--border-color);">
+                            <th style="padding: 10px;">Asset</th>
+                            <th style="padding: 10px;">Current Price</th>
+                            <th style="padding: 10px;">Predicted Price (7D)</th>
+                            <th style="padding: 10px;">Signal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="predictionsBody">
+                        <tr><td colspan="4" style="text-align: center; color: gray;">Analyzing market data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+    <script src="js/nodes.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", loadDashboard);
+    </script>
+</body>
+</html>
